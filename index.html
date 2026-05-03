@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="世界Online H5 - 像素风回合制RPG网页游戏">
+    <meta name="keywords" content="RPG, 回合制, 像素风, H5游戏, 网页游戏">
+    <meta name="author" content="World Online">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <title>世界Online H5 - 像素风回合制RPG</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- 加载画面 -->
+    <div id="loadingScreen">
+        <h2>⚔️ 世界 Online ⚔️</h2>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+        <p style="margin-top: 20px; color: #888; font-size: 10px;">正在加载游戏资源...</p>
+    </div>
+    
+    <!-- 游戏容器 -->
+    <div id="gameContainer" style="display: none;">
+        <header id="header">
+            <h1>⚔️ 世界 Online H5 ⚔️</h1>
+            <p>像素风回合制RPG</p>
+        </header>
+        
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- 底部信息 -->
+        <footer id="footer">
+            <p>方向键/WASD移动 | 空格键交互 | ESC打开菜单</p>
+            <p style="margin-top: 5px;">数据自动保存在浏览器本地存储中</p>
+        </footer>
+    </div>
+    
+    <!-- 音效开关（预留） -->
+    <button id="soundToggle" title="音效开关">🔊</button>
+    
+    <!-- 帮助提示 -->
+    <div id="helpTip" style="display: none;">
+        点击屏幕或使用方向键移动 | 靠近NPC按空格对话 | 草地可能遇敌
+    </div>
+    
+    <!-- 游戏脚本 -->
+    <script src="js/utils.js"></script>
+    <script src="js/data/classes.js"></script>
+    <script src="js/data/skills.js"></script>
+    <script src="js/data/enemies.js"></script>
+    <script src="js/data/maps.js"></script>
+    <script src="js/data/items.js"></script>
+    <script src="js/data/quests.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    
+    <script>
+        // 加载完成后隐藏加载画面
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                var loadingScreen = document.getElementById('loadingScreen');
+                var gameContainer = document.getElementById('gameContainer');
+                var helpTip = document.getElementById('helpTip');
+                
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    loadingScreen.style.transition = 'opacity 0.5s';
+                    setTimeout(function() {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }
+                
+                if (gameContainer) {
+                    gameContainer.style.display = 'flex';
+                }
+                
+                if (helpTip) {
+                    setTimeout(function() {
+                        helpTip.style.display = 'block';
+                        setTimeout(function() {
+                            helpTip.style.opacity = '0';
+                            helpTip.style.transition = 'opacity 1s';
+                            setTimeout(function() {
+                                helpTip.style.display = 'none';
+                            }, 1000);
+                        }, 5000);
+                    }, 1000);
+                }
+            }, 1500);
+        });
+        
+        // 防止页面滚动
+        document.body.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+        
+        // 处理窗口大小变化
+        window.addEventListener('resize', function() {
+            // 响应式处理
+            var canvas = document.getElementById('gameCanvas');
+            if (canvas && game) {
+                var maxWidth = Math.min(400, window.innerWidth - 20);
+                var maxHeight = Math.min(600, window.innerHeight - 100);
+                canvas.style.width = maxWidth + 'px';
+                canvas.style.height = maxHeight + 'px';
+            }
+        });
+        
+        // 注册Service Worker（预留PWA支持）
+        if ('serviceWorker' in navigator) {
+            // 可以在这里注册Service Worker实现离线游玩
+            // navigator.serviceWorker.register('/sw.js');
+        }
+        
+        // 控制台欢迎信息
+        console.log('%c⚔️ 世界 Online H5 ⚔️', 'font-size: 20px; color: #f1c40f;');
+        console.log('%c像素风回合制RPG网页游戏', 'font-size: 12px; color: #888;');
+        console.log('%c操作指南:', 'font-size: 12px; color: #3498db;');
+        console.log('方向键/WASD - 移动角色');
+        console.log('空格键 - 与NPC对话/确认');
+        console.log('ESC - 打开菜单');
+        console.log('点击/触摸 - 选择/确认');
+    </script>
+</body>
+</html>
