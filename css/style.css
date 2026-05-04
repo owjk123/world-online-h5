@@ -329,3 +329,118 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #5a5a7a;
 }
+
+/* ==================== 移动端触摸优化 ==================== */
+
+/* 触摸设备检测 - 基于设备能力而非屏幕大小 */
+@media (pointer: coarse), (hover: none) {
+    /* 确保触摸目标足够大 */
+    button, .game-btn, #soundToggle {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* 隐藏非必要元素 */
+    #footer {
+        display: none !important;
+    }
+    
+    /* 隐藏键盘操作提示 */
+    #helpTip {
+        bottom: 190px !important;
+    }
+}
+
+/* 竖屏模式优化 */
+@media (orientation: portrait) {
+    #gameContainer {
+        padding-bottom: 190px !important;
+    }
+    
+    #gameCanvas {
+        margin-bottom: 0;
+    }
+}
+
+/* 横屏模式优化 */
+@media (orientation: landscape) and (max-height: 500px) {
+    #gameContainer {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    #header, #footer {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        padding: 0 10px;
+    }
+    
+    /* 横屏时隐藏底部提示 */
+    #helpTip {
+        display: none !important;
+    }
+}
+
+/* iOS Safari 特定修复 */
+@supports (-webkit-touch-callout: none) {
+    #gameContainer {
+        min-height: -webkit-fill-available;
+    }
+    
+    #gameCanvas {
+        /* iOS上保持固定宽高比 */
+        height: auto !important;
+    }
+}
+
+/* Android Chrome 修复 */
+@supports (overflow: clip) {
+    html, body {
+        overscroll-behavior: none;
+    }
+}
+
+/* 触摸反馈动画 */
+@keyframes touchFeedback {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(0.92);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+.touch-active {
+    animation: touchFeedback 0.15s ease-out;
+}
+
+/* 确保Canvas不会被意外缩放 */
+#gameCanvas {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* 战斗界面按钮优化 - 触摸友好 */
+@media (pointer: coarse), (hover: none) {
+    .battle-action-btn {
+        min-width: 60px;
+        min-height: 50px;
+        font-size: 14px;
+    }
+}
+
+/* 防止iOS输入框自动缩放 */
+@media screen and (max-width: 420px) {
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+}

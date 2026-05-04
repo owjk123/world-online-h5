@@ -40,9 +40,37 @@ class UIManager {
         document.addEventListener('click', (e) => this.handleClick(e));
         document.addEventListener('mousemove', (e) => this.handleMouseMove(e));
         
-        // 触摸事件
-        document.addEventListener('touchstart', (e) => this.handleTouch(e));
-        document.addEventListener('touchend', (e) => this.handleTouchEnd(e));
+        // 触摸事件 - 使用 passive: false 来允许 preventDefault
+        this.game.canvas.addEventListener('touchstart', (e) => this.handleCanvasTouchStart(e), { passive: false });
+        this.game.canvas.addEventListener('touchend', (e) => this.handleCanvasTouchEnd(e), { passive: false });
+        this.game.canvas.addEventListener('touchmove', (e) => this.handleCanvasTouchMove(e), { passive: false });
+    }
+    
+    // Canvas触摸开始
+    handleCanvasTouchStart(e) {
+        e.preventDefault();
+        if (e.touches.length > 0) {
+            const rect = this.game.canvas.getBoundingClientRect();
+            const x = e.touches[0].clientX - rect.left;
+            const y = e.touches[0].clientY - rect.top;
+            
+            this.lastTouchX = x;
+            this.lastTouchY = y;
+            this.touchStartTime = Date.now();
+            
+            this.handleInput(x, y);
+        }
+    }
+    
+    // Canvas触摸结束
+    handleCanvasTouchEnd(e) {
+        e.preventDefault();
+        // 触摸结束时不重复触发点击
+    }
+    
+    // Canvas触摸移动 - 用于战斗中的目标选择
+    handleCanvasTouchMove(e) {
+        // 如果在战斗中，可以添加滑动选择目标的逻辑
     }
     
     handleKeyDown(e) {
@@ -95,21 +123,6 @@ class UIManager {
                 this.hoveredButton = index;
             }
         });
-    }
-    
-    handleTouch(e) {
-        if (e.touches.length > 0) {
-            const rect = this.game.canvas.getBoundingClientRect();
-            const x = e.touches[0].clientX - rect.left;
-            const y = e.touches[0].clientY - rect.top;
-            
-            this.handleInput(x, y);
-        }
-    }
-    
-    handleTouchEnd(e) {
-        // 防止点击穿透
-        e.preventDefault();
     }
     
     handleInput(x, y) {
